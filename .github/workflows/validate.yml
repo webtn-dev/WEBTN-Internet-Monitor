@@ -1,0 +1,33 @@
+name: Validate WEBTN Internet Monitor
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: windows-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Compile Python source
+        run: python -m compileall -q webtn_internet_monitor.py
+
+      - name: Verify Qt runtime imports
+        run: python -c "from PySide6.QtCore import Qt; from PySide6.QtWidgets import QApplication; print('PySide6 import OK')"
