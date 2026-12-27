@@ -1,5 +1,7 @@
 # WEBTN Internet Monitor
 
+![CI](https://github.com/webtn-dev/WEBTN-Internet-Monitor/actions/workflows/validate.yml/badge.svg?branch=main)
+
 **WEBTN Internet Monitor** is a lightweight Windows desktop utility for monitoring local network and internet connectivity, recording connection events, and discovering devices visible on the local network.
 
 برنامج مجاني لمراقبة اتصال الإنترنت والشبكة المحلية على Windows 10 وWindows 11، مع تنبيهات وسجل محلي للأحداث.
