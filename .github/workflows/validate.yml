@@ -31,3 +31,9 @@ jobs:
 
       - name: Verify Qt runtime imports
         run: python -c "from PySide6.QtCore import Qt; from PySide6.QtWidgets import QApplication; print('PySide6 import OK')"
+
+      - name: Launch application smoke test
+        shell: pwsh
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: .\scripts\test-runtime.ps1
