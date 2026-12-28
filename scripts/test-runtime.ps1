@@ -5,7 +5,7 @@ $AppScript = Join-Path $Root "webtn_internet_monitor.py"
 if (-not $ExecutablePath -and -not (Test-Path $AppScript)) { throw "Application entry point not found: $AppScript" }
 if ($ExecutablePath -and -not (Test-Path $ExecutablePath)) { throw "Executable not found: $ExecutablePath" }
 $Python = (Get-Command python -ErrorAction SilentlyContinue).Source
-if (-not $ExecutablePath -and -not $Python) { throw "Python was not found. Install Python 3.10+ and add it to PATH." }
+if (-not $ExecutablePath -and -not $Python) { throw "Python was not found. Install Python 3.11+ and add it to PATH." }
 $TestData = Join-Path $env:TEMP ("WEBTN-InternetMonitor-Smoke-" + [guid]::NewGuid().ToString("N"))
 New-Item -ItemType Directory -Path $TestData | Out-Null
 $env:LOCALAPPDATA = $TestData
