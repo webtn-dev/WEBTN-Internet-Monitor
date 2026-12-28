@@ -119,7 +119,7 @@ def translate_line(line):
         return line
     return f"{when}  |  {translate_phrase(kind)}  —  {translate_phrase(message)}"
 
-AUTHOR = "Mr Google | REZGUI A"
+AUTHOR = "Mr Google"
 VERSION = "2.1"
 SITEWEB = "webtn.ahlamontada.com"
 CONTACT = "mailwebtn@gmail.com"
